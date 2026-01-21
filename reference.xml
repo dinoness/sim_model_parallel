@@ -1,0 +1,99 @@
+<mujoco model="parallel4_urdf">
+  <compiler angle="radian" meshdir="../meshes/"/>
+  <option timestep="0.002" gravity="0 0 0" integrator="implicitfast" />  <!-- gravity="0 0 -9.81" -->
+
+  <visual>
+    <global offwidth="2560" offheight="1440" elevation="-20" azimuth="120"/>
+    <headlight diffuse="1 1 1" specular="0.5 0.5 0.5" active="1" />
+    <rgba haze="0.15 0.25 0.35 1"/>
+  </visual>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="x_bar1_Link" file="x_bar1_Link.STL"/>
+    <mesh name="x_bar2_Link" file="x_bar2_Link.STL"/>
+    <mesh name="act_Link" file="act_Link.STL"/>
+    <mesh name="move_Link" file="move_Link.STL"/>
+    <mesh name="x_bar21_Link" file="x_bar21_Link.STL"/>
+    <mesh name="x_bar22_Link" file="x_bar22_Link.STL"/>
+    <mesh name="act2_Link" file="act2_Link.STL"/>
+    <mesh name="move2_link" file="move2_link.STL"/>
+    <mesh name="move_plate" file="move_plate.STL" scale="0.001 0.001 0.001"/>
+
+    <material name="blue" rgba="0.2 0.5 0.8 1"/>
+    <material name="red" rgba="0.8 0.2 0.2 1"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".2"/>
+  </asset>
+
+  <worldbody>
+    <!-- 地板 -->
+    <geom name="floor" size="0 0 0.05" type="plane" material="grid" condim="3"/>
+    <!-- 灯光 -->
+    <light name="spotlight" mode="targetbodycom" target="x_bar1_Link" diffuse=".8 .8 .8" specular="0.3 0.3 0.3" pos="0 -6 4" cutoff="30"/>
+
+
+    <geom type="mesh" contype="0" conaffinity="1" group="1" density="0" rgba="1 1 1 1" mesh="base_link"/>
+    <!-- <geom type="mesh" rgba="1 1 1 1" mesh="base_link"/> -->
+    <body name="x_bar1_Link" pos="-0.112378 -0.0653277 0.03" quat="0.865878 -0.0160025 0.00923907 -0.499915">
+      <inertial pos="-6.47137e-08 6.40574e-08 4.44122e-08" quat="0.5 0.5 -0.5 0.5" mass="0.00355825" diaginertia="3.70133e-07 2.0735e-07 2.07351e-07"/>
+      <joint name="x_bar1_joint" pos="0 0 0" axis="1 0 0"/>
+      <geom type="mesh" contype="0" conaffinity="1" group="1" density="0" rgba="1 1 1 1" mesh="x_bar1_Link"/>
+      <!-- <geom type="mesh" rgba="1 1 1 1" mesh="x_bar1_Link"/> -->
+      <body name="x_bar2_Link" quat="0.707106 -0.000671608 -0.000671608 0.707106">
+        <inertial pos="3.33278e-08 1.12362e-08 0.0747325" quat="0.707107 0 0 0.707107" mass="0.116215" diaginertia="0.000182045 0.000181414 1.81707e-05"/>
+        <joint name="x_bar2_joint" pos="0 0 0" axis="-1 0 0"/>
+        <geom type="mesh" contype="0" conaffinity="1" group="1" density="0" rgba="1 1 1 1" mesh="x_bar2_Link"/>
+        <!-- <geom type="mesh" rgba="1 1 1 1" mesh="x_bar2_Link"/> -->
+        <body name="act_Link">
+          <inertial pos="-0.0118845 0.019294 0.355514" quat="0.48737 -0.0809761 0.0452025 0.868257" mass="1.21455" diaginertia="0.010005 0.00995041 0.00636105"/>
+          <joint name="act_joint" pos="0 0 0" axis="0 0 -1" type="slide"/>
+          <geom type="mesh" contype="0" conaffinity="1" group="1" density="0" rgba="1 1 1 1" mesh="act_Link"/>
+          <site name="ball_joint1_a" pos="0 0 0.20787" size="0.02" rgba="1 1 0 1"/>
+          <!-- <geom type="mesh" rgba="1 1 1 1" mesh="act_Link"/> -->
+          <!-- <geom pos="0.13101 0.00043434 -0.025176" quat="0.965755 0.00569965 -0.0176028 -0.258793" type="mesh" rgba="1 1 1 1" mesh="move_Link"/> -->
+        </body>
+      </body>
+    </body>
+    <body name="x_bar21_Link" pos="0 -0.129981 0.03" quat="0.9998 -0.0199813 0 0">
+      <inertial pos="-6.47137e-08 6.40574e-08 4.44122e-08" quat="0.5 0.5 -0.5 0.5" mass="0.00355825" diaginertia="3.70133e-07 2.0735e-07 2.07351e-07"/>
+      <joint name="x_bar21_joint" pos="0 0 0" axis="1 0 0"/>
+      <geom type="mesh" contype="0" conaffinity="1" group="1" density="0" rgba="1 1 1 1" mesh="x_bar21_Link"/>
+      <!-- <geom type="mesh" rgba="1 1 1 1" mesh="x_bar21_Link"/> -->
+      <body name="x_bar22_Link">
+        <inertial pos="-0.00039245 3.33278e-08 0.0747314" quat="0.999997 0 -0.00262563 0" mass="0.116215" diaginertia="0.000182045 0.000181414 1.81707e-05"/>
+        <joint name="x_bar22_joint" pos="0 0 0" axis="0 -1 0"/>
+        <geom type="mesh" contype="0" conaffinity="1" group="1" density="0" rgba="1 1 1 1" mesh="x_bar22_Link"/>
+        <!-- <geom type="mesh" rgba="1 1 1 1" mesh="x_bar22_Link"/> -->
+        <body name="act2_Link">
+          <inertial pos="-0.113421 -0.0399648 0.237591" quat="-0.0958856 0.813028 0.139743 0.557013" mass="1.21455" diaginertia="0.00896271 0.0068125 0.00426586"/>
+          <joint name="act2_joint" pos="0 0 0" axis="0.00525128 0 -0.999986" type="slide" range="0 100"/>
+          <geom type="mesh" contype="0" conaffinity="1" group="1" density="0" rgba="1 1 1 1" mesh="act2_Link"/>
+          <site name="ball_joint2_a" pos="0 0 0.20787" size="0.02" rgba="1 1 0 1"/>
+          <!-- <geom type="mesh" rgba="1 1 1 1" mesh="act2_Link"/> -->
+          <!-- <geom pos="0 0.13108 -0.024783" quat="0.9998 0.0199812 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="move2_link"/> -->
+          <!-- <geom pos="0 0.13108 -0.024783" quat="0.9998 0.0199812 0 0" type="mesh" rgba="1 1 1 1" mesh="move2_link"/> -->
+        </body>
+      </body>
+    </body>
+
+    <body name="move_plate">
+      <freejoint />
+      <inertial pos="-6.47137e-08 6.40574e-08 4.44122e-08" quat="0.5 0.5 -0.5 0.5" mass="0.00355825" diaginertia="3.70133e-07 2.0735e-07 2.07351e-07"/>
+      <geom pos="0 0 0" type="mesh" contype="0" conaffinity="1" group="1" density="0" rgba="1 1 1 1"  mesh="move_plate" />
+      <site name="ball_joint1_m" pos="-0.10392 -0.06123 0.23766" size="0.02" rgba="1 0 0 1"/>
+      <site name="ball_joint2_m" pos="-0.00107 -0.12185 0.23766" size="0.02" rgba="1 0 0 1"/>
+    </body>
+
+  </worldbody>
+
+  <actuator>
+    <position kp="10" kv="1"  name="act_limb1" joint="act_joint" ctrlrange="-1 1"/>  <!-- 位置控制 -->
+    <position kp="10" kv="1"  name="act_limb2" joint="act2_joint" ctrlrange="-1 1"/>
+  </actuator>
+
+  <equality>
+    <connect site1="ball_joint1_a" site2="ball_joint1_m"/>
+    <connect site1="ball_joint2_a" site2="ball_joint2_m"/>
+  </equality>
+</mujoco>
