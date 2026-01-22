@@ -245,6 +245,10 @@
         <default class="move_assembly_1-1_default">
             <geom contype="0" conaffinity="0"/>
         </default>
+
+        <default class="control_para">
+            <position kp="40" kv="0.1"/>
+        </default>
     </default>
 
     <worldbody>
@@ -491,11 +495,13 @@
 
     <!-- 驱动器 -->
     <actuator>
-        <position kp="10" kv="1"  name="act_limb1" joint="limb1_slide_joint" ctrlrange="-1 1"/>  <!-- 位置控制 -->
-        <position kp="10" kv="1"  name="act_limb2" joint="limb2_slide_joint" ctrlrange="-1 1"/>
-        <position kp="10" kv="1"  name="act_limb3" joint="limb3_slide_joint" ctrlrange="-1 1"/>
-        <position kp="10" kv="1"  name="act_limb4" joint="limb4_slide_joint" ctrlrange="-1 1"/>
-        <position kp="10" kv="1"  name="act_limb5" joint="limb5_slide_joint" ctrlrange="-1 1"/>
+        <position class="control_para"  name="act_limb1" joint="limb1_slide_joint" ctrlrange="-0.1 1"/>  <!-- 位置控制 -->
+        <position class="control_para"  name="act_limb2" joint="limb2_slide_joint" ctrlrange="-0.1 1"/>
+        <position class="control_para"  name="act_limb3" joint="limb3_slide_joint" ctrlrange="-0.1 1"/>
+        <position class="control_para"  name="act_limb4" joint="limb4_slide_joint" ctrlrange="-0.1 1"/>
+        <position class="control_para"  name="act_limb5" joint="limb5_slide_joint" ctrlrange="-0.1 1"/>
+        <!-- ctrlrange只在simulate中有用，代码开发中没用 -->
+        <!-- 可以在对应关节中设置range词条 -->
     </actuator>
 
     <!-- 闭环链接 -->
