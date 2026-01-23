@@ -535,6 +535,14 @@
         <connect site1="site_limb5_ball_joint" site2="site_move_plate_limb5" solimp="0.97 0.995 0.00001 0.05 1" solref="0.01 1"/>
     </equality>
 
+    <sensor>
+        <jointpos name="limb1" joint="limb1_slide_joint"/>
+        <jointpos name="limb2" joint="limb2_slide_joint"/>
+        <jointpos name="limb3" joint="limb3_slide_joint"/>
+        <jointpos name="limb4" joint="limb4_slide_joint"/>
+        <jointpos name="limb5" joint="limb5_slide_joint"/>
+    </sensor>
+
 
 
 </mujoco>
