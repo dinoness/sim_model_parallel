@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mujoco model="parallel5">
     <compiler autolimits="true" angle="radian" meshdir="assets"/>  <!--  -->
-    <option timestep="0.002" gravity="0 0 -2" integrator="implicit" />  <!-- gravity="0 0 -9.81" -->
+    <option timestep="0.002" gravity="0 0 -9.81" integrator="implicit" />  <!-- gravity="0 0 -9.81" -->
 
     <!-- 可视化相关 -->
     <visual>
@@ -247,15 +247,19 @@
         </default>
 
         <default class="control_para">
-            <position kp="1000" kv="30"/>
+            <position kp="3000" kv="800" ctrlrange="-0.05 0.35"/>
         </default>
 
         <default class="hooke_joint1_para">
-            <joint frictionloss="0.1" damping="0"/>
+            <joint frictionloss="0.05" damping="0"/>
         </default>
 
         <default class="hooke_joint2_para">
-            <joint frictionloss="0.1" damping="0"/>
+            <joint frictionloss="0.05" damping="0"/>
+        </default>
+
+        <default class="silde_joint_para">
+            <joint armature="0.0289" solimplimit="0.97 0.995 0.000005 0.05 1" solreflimit="0.01 1"/>
         </default>
     </default>
 
@@ -299,13 +303,13 @@
             <geom type="mesh" mesh="frame_assembly_sim___frame_base_assembly_1_static_base_2_4" mass="0.6487" class="frame_base_assembly-1_default"/>
 
             <body name="libm2_hooke" pos="-0.47631397 -0.24234579 0.19986947">
-                <!-- ============================ joint ============================-->
-                <joint name="limb2_hook_joint1" pos="0 0 0" axis="0.3659981041 0.2113091424 -0.9063078032" class="hooke_joint1_para"/>
+                <!-- ============================ hooke joint ============================-->
+                <joint name="limb2_hooke_joint1" pos="0 0 0" axis="0.3659981041 0.2113091424 -0.9063078032" class="hooke_joint1_para"/>
                 <geom type="mesh" mesh="frame_sim2___hooke_joint_axis_2" mass="0.0785" class="hooke_joint_axis-2_default"/>
 
                 <body name="limb2_base" pos="0 0 0">
                     <!-- ============================ joint ============================-->
-                    <joint name="limb2_hook_joint2" pos="0 0 0" axis="-0.4655227277 0.8848464825 0.0183109893" class="hooke_joint2_para"/>
+                    <joint name="limb2_hooke_joint2" pos="0 0 0" axis="-0.4655227277 0.8848464825 0.0183109893" class="hooke_joint2_para"/>
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_2_hooke_joint_move_1" mass="0.3500" class="limb_base_assembly1-2_default"/>
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_2_kdg5340_l05_350_bl02_p20r30_js1_ba_t2_m_1_p20_c1_1" mass="0.0001" class="limb_base_assembly1-2_default"/>
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_2_kdg5340_l05_350_bl02_p20r30_js1_ba_t2_m_1_p20_c2_1" mass="0.0001" class="limb_base_assembly1-2_default"/>
@@ -319,7 +323,7 @@
 
                     <body name="limb2_move" pos="0 0 0">
                         <!-- ============================ joint ============================-->
-                        <!-- <joint name="limb2_slide_joint" type="slide" pos="0 0 0" axis="0.5551464786 0.2758270343 0.7846858189" armature="0.0289"/> -->
+                        <joint name="limb2_slide_joint" type="slide" pos="0 0 0" axis="0.5551464786 0.2758270343 0.7846858189" class="silde_joint_para"/>
                         <site name="site_limb2_ball_joint" pos="0.39004635 0.19379629 0.55132087" size="0.02" rgba="1 1 0 1"/>
 
 
@@ -336,12 +340,12 @@
 
             <body name="libm3_hooke" pos="0.47631397 -0.24234579 0.19986947">
                 <!-- ============================ joint ============================-->
-                <joint name="limb3_hook_joint1" pos="0 0 0" axis="-0.3659981041 0.2113091424 -0.9063078032" class="hooke_joint1_para"/>
+                <joint name="limb3_hooke_joint1" pos="0 0 0" axis="-0.3659981041 0.2113091424 -0.9063078032" class="hooke_joint1_para"/>
                 <geom type="mesh" mesh="frame_sim2___hooke_joint_axis_3" mass="0.0785" class="hooke_joint_axis-3_default"/>
 
                 <body name="limb3_base" pos="0 0 0">
                     <!-- ============================ joint ============================-->
-                    <joint name="limb3_hook_joint2" pos="0 0 0" axis="-0.4655227277 -0.8848464825 -0.0183109893" class="hooke_joint2_para"/>
+                    <joint name="limb3_hooke_joint2" pos="0 0 0" axis="-0.4655227277 -0.8848464825 -0.0183109893" class="hooke_joint2_para"/>
 
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_4_hooke_joint_move_1" mass="0.3500" class="limb_base_assembly1-4_default"/>
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_4_kdg5340_l05_350_bl02_p20r30_js1_ba_t2_m_1_p20_c1_1" mass="0.0001" class="limb_base_assembly1-4_default"/>
@@ -356,7 +360,7 @@
                     
                     <body name="limb3_move" pos="0 0 0">
                         <!-- ============================ joint ============================-->
-                        <!-- <joint name="limb3_slide_joint" type="slide" pos="0 0 0" axis="-0.5551464786 0.2758270343 0.7846858189" armature="0.0289"/> -->
+                        <joint name="limb3_slide_joint" type="slide" pos="0 0 0" axis="-0.5551464786 0.2758270343 0.7846858189" class="silde_joint_para"/>
                         <site name="site_limb3_ball_joint" pos="-0.39004635 0.19379629 0.55132087" size="0.02" rgba="1 1 0 1"/>
 
                         <geom type="mesh" mesh="frame_sim2___limb_move_assembly1_4_ball_joint_move_1" mass="0.0563" class="limb_move_assembly1-4_default"/>
@@ -372,13 +376,13 @@
 
             <body name="libm4_hooke" pos="-0.43301270 0.28265421 0.19986947">
                 <!-- ============================ joint ============================-->
-                <joint name="limb4_hook_joint1" pos="0 0 0" axis="0.3659981041 -0.2113091424 -0.9063078032" class="hooke_joint1_para"/>
+                <joint name="limb4_hooke_joint1" pos="0 0 0" axis="0.3659981041 -0.2113091424 -0.9063078032" class="hooke_joint1_para"/>
                 <geom type="mesh" mesh="frame_sim2___hooke_joint_axis_1" mass="0.0785" class="hooke_joint_axis-1_default"/>
                 
 
                 <body name="limb4_base" pos="0 0 0">
                     <!-- ============================ joint ============================-->
-                    <joint name="limb4_hook_joint2" pos="0 0 0" axis="0.5336877244 0.8454815633 0.0183939905" class="hooke_joint2_para"/>
+                    <joint name="limb4_hooke_joint2" pos="0 0 0" axis="0.5336877244 0.8454815633 0.0183939905" class="hooke_joint2_para"/>
 
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_1_hooke_joint_move_1" mass="0.3500" class="limb_base_assembly1-1_default"/>
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_1_kdg5340_l05_350_bl02_p20r30_js1_ba_t2_m_1_p20_c1_1" mass="0.0001" class="limb_base_assembly1-1_default"/>
@@ -393,7 +397,7 @@
                     
                     <body name="limb4_move" pos="0 0 0">
                         <!-- ============================ joint ============================-->
-                        <!-- <joint name="limb4_slide_joint" type="slide" pos="0 0 0" axis="0.5237458297 -0.3475216621 0.7777653889" armature="0.0289"/> -->
+                        <joint name="limb4_slide_joint" type="slide" pos="0 0 0" axis="0.5237458297 -0.3475216621 0.7777653889" class="silde_joint_para"/>
                         <site name="site_limb4_ball_joint" pos="0.36431932 -0.24173721 0.54101616" size="0.02" rgba="1 1 0 1"/>
 
                         <geom type="mesh" mesh="frame_sim2___limb_move_assembly1_1_ball_joint_move_1" mass="0.0563" class="limb_move_assembly1-1_default"/>
@@ -409,13 +413,13 @@
 
             <body name="libm5_hooke" pos="0.43301270 0.28265421 0.19986947">
                 <!-- ============================ joint ============================-->
-                <joint name="limb5_hook_joint1" pos="0 0 0" axis="-0.3659981041 -0.2113091424 -0.9063078032" class="hooke_joint1_para"/>
+                <joint name="limb5_hooke_joint1" pos="0 0 0" axis="-0.3659981041 -0.2113091424 -0.9063078032" class="hooke_joint1_para"/>
                 <geom type="mesh" mesh="frame_sim2___hooke_joint_axis_4" mass="0.0785" class="hooke_joint_axis-4_default"/>
                 
 
                 <body name="limb5_base" pos="0 0 0">
                     <!-- ============================ joint ============================-->
-                    <joint name="limb5_hook_joint2" pos="0 0 0" axis="-0.5336877244 0.8454815633 0.0183939905" class="hooke_joint2_para"/>
+                    <joint name="limb5_hooke_joint2" pos="0 0 0" axis="-0.5336877244 0.8454815633 0.0183939905" class="hooke_joint2_para"/>
 
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_3_hooke_joint_move_1" mass="0.3500" class="limb_base_assembly1-3_default"/>
                     <geom type="mesh" mesh="frame_sim2___limb_base_assembly1_3_kdg5340_l05_350_bl02_p20r30_js1_ba_t2_m_1_p20_c1_1" mass="0.0001" class="limb_base_assembly1-3_default"/>
@@ -430,7 +434,7 @@
                     
                     <body name="limb5_move" pos="0 0 0">
                         <!-- ============================ joint ============================-->
-                        <!-- <joint name="limb5_slide_joint" type="slide" pos="0 0 0" axis="-0.5237458297 -0.3475216621 0.7777653889" armature="0.0289"/> -->
+                        <joint name="limb5_slide_joint" type="slide" pos="0 0 0" axis="-0.5237458297 -0.3475216621 0.7777653889" class="silde_joint_para"/>
                         <site name="site_limb5_ball_joint" pos="-0.36431932 -0.24173721 0.54101616" size="0.02" rgba="1 1 0 1"/>
 
                         <geom type="mesh" mesh="frame_sim2___limb_move_assembly1_3_ball_joint_move_1" mass="0.0563" class="limb_move_assembly1-3_default"/>
@@ -468,7 +472,7 @@
 
             <body name="limb1_move" pos="0 0 0" quat="1 0 0 0">
                 <!-- ============================ joint ============================-->
-                <!-- <joint name="limb1_slide_joint" type="slide" pos="0 0 0" axis="0 -0.47763548 0.55237948" armature="0.0289"/> -->
+                <joint name="limb1_slide_joint" type="slide" pos="0 0 0" axis="0 -0.47763548 0.55237948" class="silde_joint_para"/>
 
                 <geom type="mesh" mesh="frame_sim2___rotation_joint_move_assembly1_1_axle_1" mass="0.0091" class="rotation_joint_move_assembly1-1_default"/>
                 <geom type="mesh" mesh="frame_sim2___rotation_joint_move_assembly1_1_bushing_1" mass="0.0007" class="rotation_joint_move_assembly1-1_default"/>
@@ -485,15 +489,15 @@
                     <site name="site_move_plate_limb4" pos="-0.06869338 0.04091700 -0.05132036" size="0.02" material="blue"/>
                     <site name="site_move_plate_limb5" pos="0.06869338 0.04091700 -0.05132036" size="0.02" material="blue"/>
 
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_joint_base_1" mass="0.0001" class="move_assembly_1-1_default"/>
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_joint_base_2" mass="0.0001" class="move_assembly_1-1_default"/>
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_joint_base_3" mass="0.0001" class="move_assembly_1-1_default"/>
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_joint_base_4" mass="0.0001" class="move_assembly_1-1_default"/>
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_support2_1_1" mass="0.0001" class="move_assembly_1-1_default"/>
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_support2_1_2" mass="0.0001" class="move_assembly_1-1_default"/>
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_bearing_bousing_1_1" mass="0.0001" class="move_assembly_1-1_default"/>
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_bearing_bousing_1_3" mass="0.0001" class="move_assembly_1-1_default"/>
-                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_move_base_1_1" mass="0.0001" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_joint_base_1" mass="0.1415" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_joint_base_2" mass="0.1415" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_joint_base_3" mass="0.1415" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_joint_base_4" mass="0.1415" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_support2_1_1" mass="0.1873" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_ball_support2_1_2" mass="0.1873" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_bearing_bousing_1_1" mass="0.0500" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_bearing_bousing_1_3" mass="0.0500" class="move_assembly_1-1_default"/>
+                    <geom type="mesh" mesh="frame_assembly_sim___move_assembly_1_1_move_base_1_1" mass="2.6585" class="move_assembly_1-1_default"/>
                 </body>  <!-- move_plate -->
             </body>  <!--limb1_move -->
         </body>  <!--limb1_base -->
@@ -506,13 +510,13 @@
     <!-- 驱动器 -->
     <!-- ctrlrange只在simulate中有用，代码开发中没用 -->
     <!-- 可以在对应关节中设置range词条 -->
-    <!-- <actuator>
-        <position class="control_para"  name="act_limb1" joint="limb1_slide_joint" ctrlrange="-0.05 0.35"/>
-        <position class="control_para"  name="act_limb2" joint="limb2_slide_joint" ctrlrange="-0.05 0.35"/>
-        <position class="control_para"  name="act_limb3" joint="limb3_slide_joint" ctrlrange="-0.05 0.35"/>
-        <position class="control_para"  name="act_limb4" joint="limb4_slide_joint" ctrlrange="-0.05 0.35"/>
-        <position class="control_para"  name="act_limb5" joint="limb5_slide_joint" ctrlrange="-0.05 0.35"/>
-    </actuator> -->
+    <actuator>
+        <position class="control_para"  name="act_limb1" joint="limb1_slide_joint"/>
+        <position class="control_para"  name="act_limb2" joint="limb2_slide_joint"/>
+        <position class="control_para"  name="act_limb3" joint="limb3_slide_joint"/>
+        <position class="control_para"  name="act_limb4" joint="limb4_slide_joint"/>
+        <position class="control_para"  name="act_limb5" joint="limb5_slide_joint"/>
+    </actuator>
 
     <!-- <default>
         <default>
